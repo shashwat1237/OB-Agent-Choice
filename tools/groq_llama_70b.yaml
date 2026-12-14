@@ -1,0 +1,15 @@
+id: groq_llama_70b
+display_name: "Llama 3.3 70B Versatile (Groq)"
+provider: groq
+model: llama-3.3-70b-versatile
+model_family: meta-llama
+pricing_tier: free
+enabled: false
+env_key: GROQ_API_KEY
+base_url: "https://api.groq.com/openai/v1"
+list_price_input_per_1m_usd: 0.59
+list_price_output_per_1m_usd: 0.79
+rpm_limit: 24
+tpm_limit: 10000
+max_tokens: 700
+temperature: 0.0

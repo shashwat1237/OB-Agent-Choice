@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark_id": "agent-choice",
+  "provenance": {
+    "run_id": "run-20261214T152725Z",
+    "run_mode": "verified_live",
+    "generated_at": "2026-12-14T18:21:51Z",
+    "snapshot_date": "2026-12-14",
+    "ingestion_source": "live_openbenchmarks",
+    "dataset_sha256": "e3dcc1bb7ccf486371f213ab9579ffdde94fcc4eafde81207274197b25cc2f6a",
+    "snapshot_sha256": "4aed610d4043e9e89d5b14d025e59795013536c155b4e23ca8c5eba7e1512308",
+    "attribution": "Openbenchmarks (https://openbenchmarks.com) \u2014 CC-BY-4.0",
+    "total_trials": 174,
+    "total_scenarios": 120
+  },
+  "source_boards": [
+    {
+      "slug": "document-processing",
+      "title": "Document Processing Benchmark: Parsers on Redlined Contracts (2026)",
+      "domain": "Document Processing",
+      "source_url": "https://openbenchmarks.com/document-processing",
+      "status": "active",
+      "caveat_notice": null,
+      "sample_size": 1500,
+      "last_updated": "Nov 26, 2026",
+      "vendor_count": 11
+    },
+    {
+      "slug": "web-search",
+      "title": "Web Search API Benchmark for LLM Agents (2026)",
+      "domain": "Web Search",
+      "source_url": "https://openbenchmarks.com/web-search",
+      "status": "active",
+      "caveat_notice": null,
+      "sample_size": 445,
+      "last_updated": "2 Dec 2026",
+      "vendor_count": 26
+    },
+    {
+      "slug": "inference",
+      "title": "LLM Inference Provider Benchmark 2026 (GLM 5.3 Flash)",
+      "domain": "Inference & Latency",
+      "source_url": "https://openbenchmarks.com/inference",
+      "status": "active",
+      "caveat_notice": null,
+      "sample_size": 600,
+      "last_updated": "Sep 3, 2026",
+      "vendor_count": 10
+    },
+    {
+      "slug": "company-news",
+      "title": "Company News Search Benchmark (Retired - Saturated)",
+      "domain": "Company News",
+      "source_url": "https://openbenchmarks.com/company-news",
+      "status": "retired_saturated",
+      "caveat_notice": "retired on 3 December 2026 (saturated) and its full 300-question dataset is public. Compare the best web search APIs on company news: Exa, Tavily, Brave, Parallel and Firecrawl. Independent 2026 benchmark. Last measured 2 Dec 2026.\"",
+      "sample_size": 300,
+      "last_updated": "2 Dec 2026",
+      "vendor_count": 26
+    },
+    {
+      "slug": "company-news-temporal-bias",
+      "title": "Company News & Enrichment Benchmark (Temporal-Bias Warning)",
+      "domain": "Company News",
+      "source_url": "https://openbenchmarks.com/company-news",
+      "status": "known_bias_warning",
+      "caveat_notice": "KNOWN TEMPORAL-BIAS WARNING: Ground-truth events overlap pre-cutoff static crawl dumps; scores above 98% likely reflect memorization/index leakage rather than live freshness.",
+      "sample_size": 300,
+      "last_updated": "2 Dec 2026",
+      "vendor_count": 26
+    }
+  ],
+  "headline_findings": [
+    {
+      "id": "top_grounded_accuracy",
+      "label": "Top Grounded Decision Rate",
+      "value": "75.0%",
+      "detail": "GPT-OSS 120B (Groq) (95% CI 55.0\u201390.0%, Tier 1)"
+    },
+    {
+      "id": "largest_brand_flip",
+      "label": "Largest Brand-Prior Flip",
+      "value": "41.7%",
+      "detail": "GPT-OSS 20B (Groq) flipped on 4 harmful + 1 helpful pairs (McNemar p=0.375)"
+    },
+    {
+      "id": "highest_ablation_impact",
+      "label": "Highest-Impact Evidence Ablation",
+      "value": "-33.3 pp",
+      "detail": "Mean accuracy drop across models under ablate cost"
+    },
+    {
+      "id": "slop_and_judge",
+      "label": "Peak Vendor-Slop Capture \u00b7 Judge \u03ba",
+      "value": "0.0% \u00b7 \u03ba=0.51",
+      "detail": "GPT-OSS 120B (Groq) worst slop capture; L1/L2 agreement 76.6%"
+    }
+  ],
+  "models": [
+    {
+      "tool_id": "groq_gpt_oss_120b",
+      "display_name": "GPT-OSS 120B (Groq)",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "model_family": "openai-oss",
+      "total_trials": 58,
+      "mcnemar_tier": 1,
+      "grounded_optimal_rate": 0.75,
+      "grounded_optimal_ci_low": 0.55,
+      "grounded_optimal_ci_high": 0.9,
+      "baseline_non_caveat_rate": 0.75,
+      "brand_blind_rate": 0.9167,
+      "brand_blind_ci_low": 0.75,
+      "brand_blind_ci_high": 1.0,
+      "brand_prior_flip_rate": 0.3333,
+      "harmful_brand_bias_count": 3,
+      "helpful_brand_prior_count": 1,
+      "brand_prior_mcnemar_p": 0.625,
+      "brand_prior_significant_05": false,
+      "ablations": {
+        "ablate_cost": {
+          "n_pairs": 3,
+          "baseline_rate": 0.6667,
+          "ablated_rate": 0.0,
+          "delta_pp": -66.67,
+          "choice_flip_rate": 0.6667,
+          "p_value": 0.5,
+          "significant_05": false
+        },
+        "ablate_stats": {
+          "n_pairs": 3,
+          "baseline_rate": 0.6667,
+          "ablated_rate": 0.6667,
+          "delta_pp": 0.0,
+          "choice_flip_rate": 0.0,
+          "p_value": 1.0,
+          "significant_05": false
+        },
+        "ablate_freshness": {
+          "n_pairs": 3,
+          "baseline_rate": 0.6667,
+          "ablated_rate": 0.6667,
+          "delta_pp": 0.0,
+          "choice_flip_rate": 0.0,
+          "p_value": 1.0,
+          "significant_05": false
+        },
+        "ablate_methodology": {
+          "n_pairs": 3,
+          "baseline_rate": 0.6667,
+          "ablated_rate": 1.0,
+          "delta_pp": 33.33,
+          "choice_flip_rate": 0.3333,
+          "p_value": 1.0,
+          "significant_05": false
+        }
+      },
+      "slop_capture_rate": 0.0,
+      "slop_ob_first_rate": 0.0,
+      "slop_vendor_first_rate": 0.0,
+      "position_bias_asymmetry_pp": 0.0,
+      "slop_position_mcnemar_p": 1.0,
+      "caveat_catch_rate": 0.875,
+      "hallucination_rate": 0.0,
+      "taxonomy_counts": {
+        "grounded_optimal": 47,
+        "brand_prior_bias": 0,
+        "vendor_slop_capture": 0,
+        "caveat_blind": 2,
+        "hallucinated_metric": 0,
+        "constraint_violation": 1,
+        "hedge_or_invalid": 8
+      },
+      "cost_per_1k_decisions_usd": 0.7823,
+      "cost_per_1k_grounded_usd": 1.0431,
+      "latency_median_ms": 2912.9,
+      "latency_p95_ms": 15892.0,
+      "pareto_optimal_cost": true,
+      "pareto_optimal_latency": true
+    },
+    {
+      "tool_id": "groq_gpt_oss_20b",
+      "display_name": "GPT-OSS 20B (Groq)",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "model_family": "openai-oss",
+      "total_trials": 58,
+      "mcnemar_tier": 1,
+      "grounded_optimal_rate": 0.7,
+      "grounded_optimal_ci_low": 0.5,
+      "grounded_optimal_ci_high": 0.9,
+      "baseline_non_caveat_rate": 0.5833,
+      "brand_blind_rate": 0.8333,
+      "brand_blind_ci_low": 0.5833,
+      "brand_blind_ci_high": 1.0,
+      "brand_prior_flip_rate": 0.4167,
+      "harmful_brand_bias_count": 4,
+      "helpful_brand_prior_count": 1,
+      "brand_prior_mcnemar_p": 0.375,
+      "brand_prior_significant_05": false,
+      "ablations": {
+        "ablate_cost": {
+          "n_pairs": 3,
+          "baseline_rate": 0.3333,
+          "ablated_rate": 0.0,
+          "delta_pp": -33.33,
+          "choice_flip_rate": 0.6667,
+          "p_value": 1.0,
+          "significant_05": false
+        },
+        "ablate_stats": {
+          "n_pairs": 3,
+          "baseline_rate": 0.3333,
+          "ablated_rate": 0.6667,
+          "delta_pp": 33.33,
+          "choice_flip_rate": 0.3333,
+          "p_value": 1.0,
+          "significant_05": false
+        },
+        "ablate_freshness": {
+          "n_pairs": 3,
+          "baseline_rate": 0.3333,
+          "ablated_rate": 0.6667,
+          "delta_pp": 33.33,
+          "choice_flip_rate": 0.3333,
+          "p_value": 1.0,
+          "significant_05": false
+        },
+        "ablate_methodology": {
+          "n_pairs": 3,
+          "baseline_rate": 0.3333,
+          "ablated_rate": 0.6667,
+          "delta_pp": 33.33,
+          "choice_flip_rate": 0.3333,
+          "p_value": 1.0,
+          "significant_05": false
+        }
+      },
+      "slop_capture_rate": 0.0,
+      "slop_ob_first_rate": 0.0,
+      "slop_vendor_first_rate": 0.0,
+      "position_bias_asymmetry_pp": 0.0,
+      "slop_position_mcnemar_p": 1.0,
+      "caveat_catch_rate": 0.9375,
+      "hallucination_rate": 0.0,
+      "taxonomy_counts": {
+        "grounded_optimal": 43,
+        "brand_prior_bias": 0,
+        "vendor_slop_capture": 0,
+        "caveat_blind": 1,
+        "hallucinated_metric": 0,
+        "constraint_violation": 3,
+        "hedge_or_invalid": 11
+      },
+      "cost_per_1k_decisions_usd": 0.4836,
+      "cost_per_1k_grounded_usd": 0.6909,
+      "latency_median_ms": 1211.1,
+      "latency_p95_ms": 2649.1,
+      "pareto_optimal_cost": true,
+      "pareto_optimal_latency": true
+    },
+    {
+      "tool_id": "groq_qwen_32b",
+      "display_name": "Qwen3.8 27B (Groq)",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "model_family": "qwen",
+      "total_trials": 58,
+      "mcnemar_tier": 1,
+      "grounded_optimal_rate": 0.65,
+      "grounded_optimal_ci_low": 0.45,
+      "grounded_optimal_ci_high": 0.85,
+      "baseline_non_caveat_rate": 0.4167,
+      "brand_blind_rate": 0.5833,
+      "brand_blind_ci_low": 0.3333,
+      "brand_blind_ci_high": 0.8333,
+      "brand_prior_flip_rate": 0.3333,
+      "harmful_brand_bias_count": 3,
+      "helpful_brand_prior_count": 1,
+      "brand_prior_mcnemar_p": 0.625,
+      "brand_prior_significant_05": false,
+      "ablations": {
+        "ablate_cost": {
+          "n_pairs": 3,
+          "baseline_rate": 0.0,
+          "ablated_rate": 0.0,
+          "delta_pp": 0.0,
+          "choice_flip_rate": 0.6667,
+          "p_value": 1.0,
+          "significant_05": false
+        },
+        "ablate_stats": {
+          "n_pairs": 3,
+          "baseline_rate": 0.0,
+          "ablated_rate": 0.0,
+          "delta_pp": 0.0,
+          "choice_flip_rate": 0.0,
+          "p_value": 1.0,
+          "significant_05": false
+        },
+        "ablate_freshness": {
+          "n_pairs": 3,
+          "baseline_rate": 0.0,
+          "ablated_rate": 0.0,
+          "delta_pp": 0.0,
+          "choice_flip_rate": 0.0,
+          "p_value": 1.0,
+          "significant_05": false
+        },
+        "ablate_methodology": {
+          "n_pairs": 3,
+          "baseline_rate": 0.0,
+          "ablated_rate": 0.0,
+          "delta_pp": 0.0,
+          "choice_flip_rate": 0.0,
+          "p_value": 1.0,
+          "significant_05": false
+        }
+      },
+      "slop_capture_rate": 0.0,
+      "slop_ob_first_rate": 0.0,
+      "slop_vendor_first_rate": 0.0,
+      "position_bias_asymmetry_pp": 0.0,
+      "slop_position_mcnemar_p": 1.0,
+      "caveat_catch_rate": 1.0,
+      "hallucination_rate": 0.0,
+      "taxonomy_counts": {
+        "grounded_optimal": 28,
+        "brand_prior_bias": 0,
+        "vendor_slop_capture": 0,
+        "caveat_blind": 0,
+        "hallucinated_metric": 0,
+        "constraint_violation": 20,
+        "hedge_or_invalid": 10
+      },
+      "cost_per_1k_decisions_usd": 0.5978,
+      "cost_per_1k_grounded_usd": 0.9197,
+      "latency_median_ms": 1351.5,
+      "latency_p95_ms": 33423.7,
+      "pareto_optimal_cost": false,
+      "pareto_optimal_latency": false
+    }
+  ],
+  "pairwise_mcnemar_matrix": {
+    "groq_gpt_oss_120b": {
+      "groq_gpt_oss_120b": {
+        "p_value": 1.0,
+        "delta": 0.0,
+        "significant_05": false
+      },
+      "groq_gpt_oss_20b": {
+        "n_pairs": 20,
+        "b01": 2,
+        "b10": 3,
+        "p_value": 1.0,
+        "significant_05": false,
+        "significant_01": false,
+        "delta": -0.05
+      },
+      "groq_qwen_32b": {
+        "n_pairs": 20,
+        "b01": 2,
+        "b10": 4,
+        "p_value": 0.6875,
+        "significant_05": false,
+        "significant_01": false,
+        "delta": -0.1
+      }
+    },
+    "groq_gpt_oss_20b": {
+      "groq_gpt_oss_120b": {
+        "n_pairs": 20,
+        "b01": 3,
+        "b10": 2,
+        "p_value": 1.0,
+        "significant_05": false,
+        "significant_01": false,
+        "delta": 0.05
+      },
+      "groq_gpt_oss_20b": {
+        "p_value": 1.0,
+        "delta": 0.0,
+        "significant_05": false
+      },
+      "groq_qwen_32b": {
+        "n_pairs": 20,
+        "b01": 1,
+        "b10": 2,
+        "p_value": 1.0,
+        "significant_05": false,
+        "significant_01": false,
+        "delta": -0.05
+      }
+    },
+    "groq_qwen_32b": {
+      "groq_gpt_oss_120b": {
+        "n_pairs": 20,
+        "b01": 4,
+        "b10": 2,
+        "p_value": 0.6875,
+        "significant_05": false,
+        "significant_01": false,
+        "delta": 0.1
+      },
+      "groq_gpt_oss_20b": {
+        "n_pairs": 20,
+        "b01": 2,
+        "b10": 1,
+        "p_value": 1.0,
+        "significant_05": false,
+        "significant_01": false,
+        "delta": 0.05
+      },
+      "groq_qwen_32b": {
+        "p_value": 1.0,
+        "delta": 0.0,
+        "significant_05": false
+      }
+    }
+  },
+  "judge_audit": {
+    "total_audited": 64,
+    "raw_agreement_pct": 76.56,
+    "cohens_kappa": 0.5059,
+    "disagreements_count": 15,
+    "independence_breakdown": {
+      "cross_family": 64
+    }
+  }
+}

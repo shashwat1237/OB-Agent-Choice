@@ -1,0 +1,42 @@
+name: Autonomous Drift Watch
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  drift-watch:
+    runs-on: ubuntu-latest
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package
+        run: python -m pip install -e .
+      - name: Run drift watch (live if GROQ_API_KEY configured, else offline snapshot check)
+        run: |
+          if [ -n "$GROQ_API_KEY" ]; then
+            python -m harness.run watch
+          else
+            echo "GROQ_API_KEY not configured; running offline snapshot diff check."
+            python -m harness.run watch --offline-mock
+          fi
+      - name: Commit updated drift history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/drift_history.json web/public/data/drift_history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(drift): update weekly OB-Agent-Choice drift sentinel"
+            git push
+          else
+            echo "No drift history changes to commit."
+          fi

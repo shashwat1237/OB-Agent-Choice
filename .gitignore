@@ -1,0 +1,36 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Openbenchmarks local state & raw results
+.openbench/
+results/raw/
+results/evals.db
+results/evals.db-*
+
+# Next.js / Node
+web/node_modules/
+web/.next/
+web/out/
+web/.vercel/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

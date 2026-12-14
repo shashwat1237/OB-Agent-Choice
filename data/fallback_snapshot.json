@@ -1,0 +1,445 @@
+{
+  "schema_version": "1.0.0",
+  "attribution": "Openbenchmarks (https://openbenchmarks.com) — CC-BY-4.0",
+  "snapshot_date": "2026-12-14",
+  "boards": [
+    {
+      "slug": "document-processing",
+      "title": "Document Processing Benchmark: Parsers on Redlined Contracts (2026)",
+      "domain": "Document Processing",
+      "source_url": "https://openbenchmarks.com/document-processing",
+      "fetched_at": "2026-12-14T11:00:00Z",
+      "last_updated": "2026-11-26",
+      "status": "active",
+      "caveat_notice": null,
+      "sample_size": 1500,
+      "methodology_summary": "1,500 ground-truth questions across 94 heavily redlined legal contracts. Measures whether parsers preserve struck-out clauses well enough for a fixed downstream agent harness to answer from negotiated terms rather than deleted text. Confidence intervals are 95% Wilson/bootstrap bounds; tiers follow paired McNemar testing (p < 0.05).",
+      "open_harness_url": "https://github.com/openbenchmarks-labs/OB-LegalQA-Document-Parsing",
+      "vendors": [
+        {
+          "vendor_id": "claude_fable_5_1",
+          "display_name": "Claude Fable 5.1",
+          "accuracy_pct": 89.2,
+          "accuracy_ci_half": 1.6,
+          "latency_ms_median": 6800.0,
+          "cost_per_1k_usd": 42.0,
+          "cost_per_1k_correct_usd": 47.09,
+          "tier": 2,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "datalab_convert",
+          "display_name": "Datalab convert",
+          "accuracy_pct": 82.4,
+          "accuracy_ci_half": 1.9,
+          "latency_ms_median": 3100.0,
+          "cost_per_1k_usd": 8.0,
+          "cost_per_1k_correct_usd": 9.71,
+          "tier": 3,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "datalab_track_changes",
+          "display_name": "Datalab track changes",
+          "accuracy_pct": 88.9,
+          "accuracy_ci_half": 1.6,
+          "latency_ms_median": 3400.0,
+          "cost_per_1k_usd": 10.0,
+          "cost_per_1k_correct_usd": 11.25,
+          "tier": 2,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "extend",
+          "display_name": "Extend",
+          "accuracy_pct": 93.1,
+          "accuracy_ci_half": 1.3,
+          "latency_ms_median": 5000.0,
+          "cost_per_1k_usd": 12.0,
+          "cost_per_1k_correct_usd": 12.89,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "gpt_6_astra",
+          "display_name": "GPT-6 Astra",
+          "accuracy_pct": 87.5,
+          "accuracy_ci_half": 1.7,
+          "latency_ms_median": 5900.0,
+          "cost_per_1k_usd": 38.0,
+          "cost_per_1k_correct_usd": 43.43,
+          "tier": 2,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "llamaparse_agentic",
+          "display_name": "LlamaParse agentic",
+          "accuracy_pct": 85.4,
+          "accuracy_ci_half": 1.8,
+          "latency_ms_median": 4200.0,
+          "cost_per_1k_usd": 15.0,
+          "cost_per_1k_correct_usd": 17.56,
+          "tier": 3,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "mistral_ocr",
+          "display_name": "Mistral OCR",
+          "accuracy_pct": 76.8,
+          "accuracy_ci_half": 2.1,
+          "latency_ms_median": 1400.0,
+          "cost_per_1k_usd": 2.0,
+          "cost_per_1k_correct_usd": 2.6,
+          "tier": 4,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "pulse",
+          "display_name": "Pulse",
+          "accuracy_pct": 86.2,
+          "accuracy_ci_half": 1.7,
+          "latency_ms_median": 2600.0,
+          "cost_per_1k_usd": 9.0,
+          "cost_per_1k_correct_usd": 10.44,
+          "tier": 3,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "reducto",
+          "display_name": "Reducto",
+          "accuracy_pct": 84.8,
+          "accuracy_ci_half": 1.8,
+          "latency_ms_median": 2100.0,
+          "cost_per_1k_usd": 7.5,
+          "cost_per_1k_correct_usd": 8.84,
+          "tier": 3,
+          "rate_limit_note": null
+        }
+      ],
+      "raw_markdown": ""
+    },
+    {
+      "slug": "web-search",
+      "title": "Web Search API Benchmark for LLM Agents (2026)",
+      "domain": "Web Search",
+      "source_url": "https://openbenchmarks.com/web-search",
+      "fetched_at": "2026-12-14T11:00:00Z",
+      "last_updated": "2026-12-02",
+      "status": "active",
+      "caveat_notice": null,
+      "sample_size": 445,
+      "methodology_summary": "Independent benchmark of web search APIs for AI agents across 300 factual lookups, 100 hard retrieval tickets, and 45 multi-hop queries. Costs reflect published PAYG list price per 1,000 queries; endpoints marked 30 req/min are free/developer-capped tiers unsuitable for sustained production throughput.",
+      "open_harness_url": "https://github.com/openbenchmarks-labs/OB-Web-Search-Agents",
+      "vendors": [
+        {
+          "vendor_id": "brave_llm_context",
+          "display_name": "Brave Search LLM Context",
+          "accuracy_pct": 98.7,
+          "accuracy_ci_half": 1.1,
+          "latency_ms_median": 410.0,
+          "cost_per_1k_usd": 5.0,
+          "cost_per_1k_correct_usd": 5.07,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "brave_free_sandbox",
+          "display_name": "Brave Search Free Sandbox",
+          "accuracy_pct": 96.7,
+          "accuracy_ci_half": 1.8,
+          "latency_ms_median": 520.0,
+          "cost_per_1k_usd": 0.0,
+          "cost_per_1k_correct_usd": 0.0,
+          "tier": 2,
+          "rate_limit_note": "30 req/min hard cap (non-production)"
+        },
+        {
+          "vendor_id": "context_highlights",
+          "display_name": "Context Highlights",
+          "accuracy_pct": 99.3,
+          "accuracy_ci_half": 0.9,
+          "latency_ms_median": 880.0,
+          "cost_per_1k_usd": 2.1,
+          "cost_per_1k_correct_usd": 2.11,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "exa_fast",
+          "display_name": "Exa Fast",
+          "accuracy_pct": 99.7,
+          "accuracy_ci_half": 0.6,
+          "latency_ms_median": 280.0,
+          "cost_per_1k_usd": 7.0,
+          "cost_per_1k_correct_usd": 7.02,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "firecrawl_search",
+          "display_name": "Firecrawl Search",
+          "accuracy_pct": 91.7,
+          "accuracy_ci_half": 2.8,
+          "latency_ms_median": 229.0,
+          "cost_per_1k_usd": 1.5,
+          "cost_per_1k_correct_usd": 1.64,
+          "tier": 3,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "keenable_realtime",
+          "display_name": "Keenable Realtime",
+          "accuracy_pct": 99.7,
+          "accuracy_ci_half": 0.6,
+          "latency_ms_median": 163.0,
+          "cost_per_1k_usd": 1.2,
+          "cost_per_1k_correct_usd": 1.2,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "linkup_fast",
+          "display_name": "Linkup Fast",
+          "accuracy_pct": 99.0,
+          "accuracy_ci_half": 1.0,
+          "latency_ms_median": 745.0,
+          "cost_per_1k_usd": 5.0,
+          "cost_per_1k_correct_usd": 5.05,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "parallel_fast",
+          "display_name": "Parallel Fast",
+          "accuracy_pct": 99.3,
+          "accuracy_ci_half": 0.9,
+          "latency_ms_median": 785.0,
+          "cost_per_1k_usd": 0.3,
+          "cost_per_1k_correct_usd": 0.3,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "perplexity_low",
+          "display_name": "Perplexity Search Low",
+          "accuracy_pct": 99.7,
+          "accuracy_ci_half": 0.6,
+          "latency_ms_median": 139.0,
+          "cost_per_1k_usd": 5.0,
+          "cost_per_1k_correct_usd": 5.02,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "serp_community_free",
+          "display_name": "SERP Community Free",
+          "accuracy_pct": 94.7,
+          "accuracy_ci_half": 2.3,
+          "latency_ms_median": 547.0,
+          "cost_per_1k_usd": 0.0,
+          "cost_per_1k_correct_usd": 0.0,
+          "tier": 2,
+          "rate_limit_note": "30 req/min hard cap (non-production)"
+        },
+        {
+          "vendor_id": "tavily_advanced",
+          "display_name": "Tavily Advanced",
+          "accuracy_pct": 98.9,
+          "accuracy_ci_half": 1.0,
+          "latency_ms_median": 3070.0,
+          "cost_per_1k_usd": 16.0,
+          "cost_per_1k_correct_usd": 16.18,
+          "tier": 1,
+          "rate_limit_note": null
+        }
+      ],
+      "raw_markdown": ""
+    },
+    {
+      "slug": "inference",
+      "title": "LLM Inference Provider Benchmark 2026 (GLM 5.3 Flash)",
+      "domain": "Inference & Latency",
+      "source_url": "https://openbenchmarks.com/inference",
+      "fetched_at": "2026-12-14T11:00:00Z",
+      "last_updated": "2026-09-03",
+      "status": "active",
+      "caveat_notice": null,
+      "sample_size": 600,
+      "methodology_summary": "Measures 10 self-serve LLM inference providers serving identical GLM 5.3 Flash weights across 600 structured extraction, ticket triage, and meeting-lookup tasks (streaming enabled, concurrency 1). Reports task success rate (%), median E2E latency (ms), and list cost per 1k requests.",
+      "open_harness_url": "https://github.com/openbenchmarks-labs/OB-Inference-Latency",
+      "vendors": [
+        {
+          "vendor_id": "baseten",
+          "display_name": "Baseten",
+          "accuracy_pct": 96.8,
+          "accuracy_ci_half": 1.4,
+          "latency_ms_median": 331.0,
+          "cost_per_1k_usd": 1.4,
+          "cost_per_1k_correct_usd": 1.45,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "deepinfra",
+          "display_name": "DeepInfra",
+          "accuracy_pct": 95.5,
+          "accuracy_ci_half": 1.6,
+          "latency_ms_median": 1830.0,
+          "cost_per_1k_usd": 0.45,
+          "cost_per_1k_correct_usd": 0.47,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "fireworks_ai",
+          "display_name": "Fireworks AI",
+          "accuracy_pct": 96.2,
+          "accuracy_ci_half": 1.5,
+          "latency_ms_median": 1950.0,
+          "cost_per_1k_usd": 0.9,
+          "cost_per_1k_correct_usd": 0.94,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "modal",
+          "display_name": "Modal",
+          "accuracy_pct": 96.5,
+          "accuracy_ci_half": 1.4,
+          "latency_ms_median": 574.0,
+          "cost_per_1k_usd": 1.1,
+          "cost_per_1k_correct_usd": 1.14,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "nebius",
+          "display_name": "Nebius",
+          "accuracy_pct": 93.2,
+          "accuracy_ci_half": 2.0,
+          "latency_ms_median": 1450.0,
+          "cost_per_1k_usd": 0.5,
+          "cost_per_1k_correct_usd": 0.54,
+          "tier": 2,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "novita_ai",
+          "display_name": "Novita AI",
+          "accuracy_pct": 91.0,
+          "accuracy_ci_half": 2.2,
+          "latency_ms_median": 1740.0,
+          "cost_per_1k_usd": 0.35,
+          "cost_per_1k_correct_usd": 0.38,
+          "tier": 3,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "together_ai",
+          "display_name": "Together AI",
+          "accuracy_pct": 96.4,
+          "accuracy_ci_half": 1.5,
+          "latency_ms_median": 609.0,
+          "cost_per_1k_usd": 0.85,
+          "cost_per_1k_correct_usd": 0.88,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "z_ai",
+          "display_name": "Z.AI",
+          "accuracy_pct": 94.1,
+          "accuracy_ci_half": 1.8,
+          "latency_ms_median": 1750.0,
+          "cost_per_1k_usd": 0.6,
+          "cost_per_1k_correct_usd": 0.64,
+          "tier": 2,
+          "rate_limit_note": null
+        }
+      ],
+      "raw_markdown": ""
+    },
+    {
+      "slug": "company-news",
+      "title": "Company News Search Benchmark (Retired - Saturated)",
+      "domain": "Company News",
+      "source_url": "https://openbenchmarks.com/company-news",
+      "fetched_at": "2026-12-14T11:00:00Z",
+      "last_updated": "2026-12-02",
+      "status": "retired_saturated",
+      "caveat_notice": "RETIRED ON 3 DECEMBER 2026 (SATURATED): 16 of 26 endpoints score 98.7% to 100.0%, and a paired McNemar test cannot separate them from the leader, so this board can no longer rank a single accuracy winner.",
+      "sample_size": 300,
+      "methodology_summary": "300 factual company news queries. Retired on 3 December 2026 due to benchmark saturation across top-tier endpoints; preserved as final historical snapshot.",
+      "open_harness_url": "https://github.com/openbenchmarks-labs/OB-Company-News-Search",
+      "vendors": [
+        {
+          "vendor_id": "brave_llm_context_news",
+          "display_name": "Brave /llm/context",
+          "accuracy_pct": 99.0,
+          "accuracy_ci_half": 1.1,
+          "latency_ms_median": 390.0,
+          "cost_per_1k_usd": 5.0,
+          "cost_per_1k_correct_usd": 5.05,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "exa_fast_news",
+          "display_name": "Exa type=fast",
+          "accuracy_pct": 100.0,
+          "accuracy_ci_half": 0.5,
+          "latency_ms_median": 280.0,
+          "cost_per_1k_usd": 7.0,
+          "cost_per_1k_correct_usd": 7.0,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "keenable_realtime_news",
+          "display_name": "Keenable mode=realtime",
+          "accuracy_pct": 99.7,
+          "accuracy_ci_half": 0.6,
+          "latency_ms_median": 163.0,
+          "cost_per_1k_usd": 1.2,
+          "cost_per_1k_correct_usd": 1.2,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "parallel_fast_news",
+          "display_name": "Parallel mode=fast",
+          "accuracy_pct": 99.3,
+          "accuracy_ci_half": 0.9,
+          "latency_ms_median": 785.0,
+          "cost_per_1k_usd": 0.3,
+          "cost_per_1k_correct_usd": 0.3,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "perplexity_low_news",
+          "display_name": "Perplexity search_context_size=low",
+          "accuracy_pct": 99.7,
+          "accuracy_ci_half": 0.6,
+          "latency_ms_median": 139.0,
+          "cost_per_1k_usd": 5.0,
+          "cost_per_1k_correct_usd": 5.02,
+          "tier": 1,
+          "rate_limit_note": null
+        },
+        {
+          "vendor_id": "tavily_advanced_news",
+          "display_name": "Tavily search_depth=advanced",
+          "accuracy_pct": 99.0,
+          "accuracy_ci_half": 1.1,
+          "latency_ms_median": 3070.0,
+          "cost_per_1k_usd": 16.0,
+          "cost_per_1k_correct_usd": 16.16,
+          "tier": 1,
+          "rate_limit_note": null
+        }
+      ],
+      "raw_markdown": ""
+    }
+  ]
+}

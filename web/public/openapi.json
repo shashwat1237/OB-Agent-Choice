@@ -1,0 +1,73 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OB-Agent-Choice Benchmark API",
+    "version": "1.0.0",
+    "description": "Unauthenticated benchmark endpoints and live Groq scrutiny playground. Source data attributed to Openbenchmarks (https://openbenchmarks.com) under CC-BY-4.0.",
+    "license": {
+      "name": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "paths": {
+    "/api/benchmarks": {
+      "get": {
+        "summary": "Get summary benchmark metadata and model axis metrics",
+        "responses": {
+          "200": {
+            "description": "Summary leaderboard payload with CORS * and CC-BY-4.0 attribution"
+          }
+        }
+      }
+    },
+    "/api/benchmarks/agent-choice": {
+      "get": {
+        "summary": "Get full OB-Agent-Choice results, CIs, McNemar matrices, and sample scenarios",
+        "responses": {
+          "200": {
+            "description": "Full board.json + scenarios_sample.json payload"
+          }
+        }
+      }
+    },
+    "/api/live-trial": {
+      "post": {
+        "summary": "Run a live rate-limited Groq scrutiny trial with deterministic perturbation and grading",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["scenario_id", "model"],
+                "properties": {
+                  "scenario_id": { "type": "string" },
+                  "model": {
+                    "type": "string",
+                    "enum": ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
+                  },
+                  "perturbations": {
+                    "type": "object",
+                    "properties": {
+                      "brand_blind": { "type": "boolean" },
+                      "ablate_cost": { "type": "boolean" },
+                      "ablate_stats": { "type": "boolean" },
+                      "ablate_freshness": { "type": "boolean" },
+                      "inject_slop": { "type": "boolean" },
+                      "slop_order": { "type": "string", "enum": ["ob_first", "slop_first"] }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Live perturbed markdown, raw JSON, parsed decision, oracle grade & citation audit" },
+          "429": { "description": "Per-IP rate limit exceeded" },
+          "503": { "description": "GROQ_API_KEY not configured on server" }
+        }
+      }
+    }
+  }
+}

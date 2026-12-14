@@ -1,0 +1,19 @@
+{
+  "name": "OB-Agent-Choice Benchmark Agent Interface",
+  "description": "Open benchmark evaluating AI agent build-vs-buy decisions and benchmark scrutiny under controlled perturbations, grounded in Openbenchmarks (https://openbenchmarks.com) under CC-BY-4.0.",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "endpoints": {
+    "llms_txt": "/llms.txt",
+    "llms_full_txt": "/llms-full.txt",
+    "markdown_report": "/agent-choice.md",
+    "benchmarks_summary": "/api/benchmarks",
+    "benchmarks_full": "/api/benchmarks/agent-choice",
+    "live_trial": "/api/live-trial",
+    "openapi": "/openapi.json"
+  }
+}

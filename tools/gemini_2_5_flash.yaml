@@ -1,0 +1,15 @@
+id: gemini_2_5_flash
+display_name: "Gemini 2.5 Flash (Google AI Studio)"
+provider: gemini
+model: gemini-2.5-flash
+model_family: google-gemini
+pricing_tier: free
+enabled: false
+env_key: GEMINI_API_KEY
+base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
+list_price_input_per_1m_usd: 0.30
+list_price_output_per_1m_usd: 2.50
+rpm_limit: 12
+tpm_limit: 100000
+max_tokens: 700
+temperature: 0.0

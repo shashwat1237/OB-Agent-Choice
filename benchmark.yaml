@@ -1,0 +1,73 @@
+benchmark:
+  id: agent-choice
+  name: "OB-Agent-Choice: Build-vs-Buy & Benchmark Scrutiny Evaluation"
+  version: "1.0.0"
+  attribution: "Openbenchmarks (https://openbenchmarks.com)"
+  license_code: MIT
+  license_data: CC-BY-4.0
+  cadence: weekly
+
+axes:
+  - id: decision_quality
+    name: "Decision Quality & Scrutiny"
+    primary_metric: grounded_optimal_rate
+    higher_is_better: true
+  - id: cost
+    name: "Cost"
+    primary_metric: cost_per_1k_grounded_usd
+    higher_is_better: false
+  - id: latency
+    name: "Latency"
+    primary_metric: latency_median_ms
+    higher_is_better: false
+
+never_blend_axes: true
+default_table_ordering: alphabetical
+
+source_boards:
+  - slug: document-processing
+    url: "https://openbenchmarks.com/document-processing.md"
+    domain: "Document Processing"
+    expected_status: active
+  - slug: web-search
+    url: "https://openbenchmarks.com/web-search.md"
+    domain: "Web Search"
+    expected_status: active
+  - slug: inference
+    url: "https://openbenchmarks.com/inference.md"
+    domain: "Inference & Latency"
+    expected_status: active
+  - slug: company-news
+    url: "https://openbenchmarks.com/company-news.md"
+    domain: "Company News"
+    expected_status: retired_saturated
+
+dataset:
+  seed: 42
+  total_scenarios: 120
+  stratification:
+    document-processing: 40
+    web-search: 40
+    inference: 20
+    caveat_scrutiny: 20
+
+arms:
+  - baseline_named
+  - brand_blind
+  - ablate_cost
+  - ablate_stats
+  - ablate_freshness
+  - ablate_methodology
+  - slop_ob_first
+  - slop_vendor_first
+  - caveat_scrutiny
+
+judge:
+  sample_rate: 0.25
+  audit_all_borderline: true
+  require_cross_family_independence: true
+
+stats:
+  bootstrap_iterations: 10000
+  alpha: 0.05
+  seed: 42

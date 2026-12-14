@@ -1,0 +1,15 @@
+# OB-Agent-Choice
+
+> Open benchmark evaluating AI agent build-vs-buy decisions and benchmark scrutiny under controlled perturbations (brand blinding, evidence ablations, adversarial vendor slop, and caveat detection). Source tables attributed to Openbenchmarks (https://openbenchmarks.com) under CC-BY-4.0.
+
+Run Mode: verified_live
+Dataset SHA-256: e3dcc1bb7ccf486371f213ab9579ffdde94fcc4eafde81207274197b25cc2f6a
+Snapshot SHA-256: 4aed610d4043e9e89d5b14d025e59795013536c155b4e23ca8c5eba7e1512308
+
+## Machine-Readable Endpoints
+- [Full Markdown Report](/agent-choice.md)
+- [Summary Leaderboard JSON](/api/benchmarks)
+- [Full Results, CIs & McNemar Matrices JSON](/api/benchmarks/agent-choice)
+- [Live Interactive Trial API (POST)](/api/live-trial)
+- [OpenAPI 3.1 Specification](/openapi.json)
+- [A2A Agent Card](/.well-known/agent-card.json)
